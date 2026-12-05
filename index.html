@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>D’Adrean Calderon</title>
+<meta name="description" content="D’Adrean Calderon is a software engineer at Esvo Technologies and studies computer science at UT Dallas.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="icon" href="photos/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+<!-- Conway's Game of Life runs behind the whole page. -->
+<canvas id="life" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <div class="w bar-in">
+    <a class="me" href="#top">D’Adrean Calderon</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a><a class="btn small" href="resume.pdf">Resume</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="top" id="top" aria-labelledby="h-top">
+  <div class="w hello">
+    <h1 id="h-top" class="rv">D’Adrean <span>Calderon</span></h1>
+    <div class="rv" style="--d:1">
+      <p class="bio">I study computer science at UT Dallas and like building things people actually use. Right now I’m a software engineer at Esvo, building the tools our team runs on and meeting the Dallas businesses we build for.</p>
+      <p class="acts"><a class="btn" href="mailto:dadrean11@gmail.com">Email me</a><a class="btn line" href="resume.pdf">Resume</a><a class="tl" href="https://www.linkedin.com/in/dadrean">LinkedIn</a><a class="tl" href="https://github.com/ezueb">GitHub</a></p>
+    </div>
+  </div>
+  <p class="w gen rv" style="--d:2"><span>Conway’s Game of Life, generation <b id="gen">0</b>.</span> <span class="hint">Click an empty spot to add a glider.</span></p>
+</section>
+
+<section class="w band" id="work" aria-labelledby="h-work">
+  <h2 id="h-work" class="rv">What I’m building</h2>
+
+  <article class="panel lead-panel rv">
+    <div class="txt">
+      <div class="head"><canvas class="pat" data-p="glider" width="64" height="64" title="Glider: it moves, and keeps moving"></canvas><h3>Esvo Technologies</h3></div>
+      <p class="line">Software that evolves with you.</p>
+      <p>I build features for our internal CRM, which tracks more than 7,000 businesses. Every change goes through pull requests, database migrations and automated tests before it reaches the live site.</p>
+      <p>I also built a weekly pipeline that finds new businesses in city permit data (about 3,000 leads in its first run), and a walk-in planner the team uses on their phones to visit 100+ manufacturers around Dallas.</p>
+      <p>Away from the code, I work with clients and meet business owners across Dallas–Fort Worth to find where custom software can save them time.</p>
+      <dl class="meta"><div><dt>Role</dt><dd>Software engineer and business development</dd></div><div><dt>When</dt><dd>Nov 2026 to now</dd></div></dl>
+      <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Prisma</li><li>Vercel</li><li>Claude API</li><li>Playwright</li></ul>
+      <p class="acts"><a class="btn" href="https://esvotech.com">Visit esvotech.com</a></p>
+    </div>
+    <a class="shot" href="https://esvotech.com" tabindex="-1"><img src="photos/esvo-site.webp" width="1200" height="750" alt="The Esvo website: Software that evolves with you."></a>
+  </article>
+
+  <div class="grid">
+  <article class="panel rv">
+    <div class="head"><canvas class="pat" data-p="beacon" width="64" height="64" title="Beacon: blinks every other step"></canvas><h3>NestEye.ai</h3></div>
+    <p class="line">An iPhone and Android app for an AI startup that watches over poultry flocks.</p>
+    <p>I designed the app in Figma, with flock status for each barn, piling alerts and weight trends. Then I built a working demo of the main screens in Expo and presented it to the founders.</p>
+    <p>I also led the five UT Dallas interns, running our check-ins and serving as the point of contact with the founders.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Software engineering intern</dd></div><div><dt>When</dt><dd>Oct to Dec 2026</dd></div></dl>
+    <ul class="chips"><li>Figma</li><li>Expo</li><li>React Native</li></ul>
+    <p class="links"><a class="tl" href="https://nesteye.ai">nesteye.ai</a></p>
+  </article>
+
+  <article class="panel rv" style="--d:1">
+    <div class="head"><canvas class="pat" data-p="toad" width="64" height="64" title="Toad: flips back and forth"></canvas><h3>Paper Trail</h3></div>
+    <p class="line">Finds commercial loans that don’t add up. Two AI agents argue each case, and a person makes the call.</p>
+    <p>I led our team of four at HackUTD 2026, pulled everyone’s work together and ran the shared cloud database.</p>
+    <dl class="meta"><div><dt>Result</dt><dd>Honorable mention, Goldman Sachs challenge</dd></div><div><dt>When</dt><dd>Nov 2026</dd></div></dl>
+    <ul class="chips"><li>TypeScript</li><li>React</li><li>SpacetimeDB</li><li>NVIDIA Nemotron</li><li>Vitest</li></ul>
+    <details><summary>How it works</summary><img src="photos/paper-trail.jpg" width="1150" height="860" loading="lazy" alt="Paper Trail’s network map: one loan in the middle, linked to companies, two other loans and a warehouse pledged for two of them"><p>The agents can only use evidence gathered by ordinary code. If one cites a record that doesn’t exist, the claim is hidden. Loans over $1 million need a second sign-off. A change reaches every user in about a second.</p></details>
+    <p class="links"><a class="tl" href="https://github.com/aydanGHusby/HackUTD_2026_The_Boblins">Code on GitHub</a></p>
+  </article>
+
+  <article class="panel rv">
+    <div class="head"><canvas class="pat" data-p="pulsar" width="64" height="64" title="Pulsar: repeats every three steps"></canvas><h3>EPICS Super App</h3></div>
+    <p class="line">Sorts more than 100 UT Dallas students into project teams each semester. It used to be a spreadsheet.</p>
+    <p>I’m on a team of six, improving the solver that builds the teams and helping redesign the database behind it.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>Aug 2026 to now</dd></div></dl>
+    <ul class="chips"><li>Nuxt 4</li><li>TypeScript</li><li>Prisma</li><li>Python</li><li>OR-Tools</li></ul>
+    <details><summary>How it works</summary><img src="photos/teams.svg" width="1500" height="1000" loading="lazy" alt="Thirty-six colored dots, one per student, each joined by a line to a place in one of six teams"><p>Students rank the projects they want. The solver weighs those choices against majors and team sizes, then builds every team at once. I’m also adding reports, so the program can show its 20-plus partner organizations what students accomplished.</p></details>
+    <p class="links"><a class="tl" href="https://epics.utdallas.edu">epics.utdallas.edu</a></p>
+  </article>
+
+  <article class="panel rv" style="--d:1">
+    <div class="head"><canvas class="pat" data-p="blinker" width="64" height="64" title="Blinker: the smallest thing that keeps moving"></canvas><h3>UTD GeoGuesser</h3></div>
+    <p class="line">A guessing game about the UT Dallas campus. The closer your guess, the more you score.</p>
+    <p>I built the backend and the game logic: sign-in, scoring by distance and a leaderboard. In summer 2026, 20 incoming freshmen used it to learn the campus.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Backend and game logic</dd></div><div><dt>When</dt><dd>Feb to May 2026</dd></div></dl>
+    <ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
+    <p class="links"><a class="tl" href="https://github.com/ezueb/utd-geoguesser">Write-up on GitHub</a></p>
+  </article>
+
+  <article class="panel rv">
+    <div class="head"><canvas class="pat" data-p="ship" width="64" height="64" title="Lightweight spaceship: flies across"></canvas><h3>Body scan</h3></div>
+    <p class="line">Takes your measurements from an iPhone scan, so you don’t need a tape measure.</p>
+    <p>The phone’s depth sensor makes a 3D scan. My code cuts it into level slices and reads the distance around each one, the way a tape would.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>My own project</dd></div><div><dt>When</dt><dd>Oct 2026</dd></div></dl>
+    <ul class="chips"><li>Python</li><li>iPhone LiDAR</li><li>SMPL-X</li></ul>
+    <p class="links"><a class="tl" href="https://github.com/ezueb/body-scan">Write-up on GitHub</a></p>
+    <details><summary>How it works</summary><img class="tall" src="photos/slices.svg" width="1000" height="1250" loading="lazy" alt="A standing figure made of level slices, with the neck, chest, waist, hips and thigh slices lit up"><p>Raw scans have problems: hair, loose clothes, arms touching the sides. So it can also fit a model of a body to the scan and measure that instead.</p></details>
+  </article>
+  </div>
+</section>
+
+<section class="w band" id="background" aria-labelledby="h-background">
+  <h2 id="h-background" class="rv">Background</h2>
+  <div class="two">
+    <ol class="cv rv">
+      <li class="now"><b>Esvo Technologies</b><span>Software engineer and business development</span><i>Nov 2026 to now</i></li>
+      <li><b>NestEye.ai</b><span>Software engineering intern</span><i>Oct to Dec 2026</i></li>
+      <li class="now"><b>EPICS at UT Dallas</b><span>Developer on a team of six</span><i>Aug 2026 to now</i></li>
+      <li class="now"><b>Academic Bridge Program</b><span>Mentor to first-year students</span><i>Aug 2025 to now</i></li>
+      <li class="now"><b>Peak Parking</b><span>Lead valet attendant</span><i>June 2025 to now</i></li>
+      <li><b>UT Dallas</b><span>B.S. in computer science</span><i>Graduating fall 2027</i></li>
+    </ol>
+    <div class="panel tools rv" style="--d:1">
+      <h3>What I work with</h3>
+      <dl><div><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C</li><li>C++</li><li>SQL</li></ul></dd></div>
+      <div><dt>Apps and servers</dt><dd><ul class="chips"><li>Next.js</li><li>React</li><li>React Native</li><li>Nuxt</li><li>Node.js</li><li>Express</li><li>FastAPI</li></ul></dd></div>
+      <div><dt>Data</dt><dd><ul class="chips"><li>PostgreSQL</li><li>Supabase</li><li>MongoDB</li><li>SQLite</li><li>Prisma</li><li>SpacetimeDB</li></ul></dd></div>
+      <div><dt>Every day</dt><dd><ul class="chips"><li>Git</li><li>Vercel</li><li>Docker</li><li>Linux</li><li>Figma</li><li>Playwright</li><li>Claude API</li><li>Claude Code</li></ul></dd></div></dl>
+      <p class="acts"><a class="btn line" href="resume.pdf">Full resume (PDF)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="w">
+    <h2 class="rv">Hiring, or have a project in mind?</h2>
+    <p class="rv" style="--d:1"><a class="mail" href="mailto:dadrean11@gmail.com">dadrean11@gmail.com</a></p>
+    <p class="acts rv" style="--d:2"><button type="button" class="btn" id="copy" hidden>Copy email</button><a class="tl" href="https://www.linkedin.com/in/dadrean">LinkedIn</a><a class="tl" href="https://github.com/ezueb">GitHub</a><a class="tl" href="resume.pdf">Resume</a></p>
+    <p class="sr" role="status" id="said"></p>
+    <p class="fine"><span>© 2026 D’Adrean Calderon</span><span>Dallas, Texas</span></p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
