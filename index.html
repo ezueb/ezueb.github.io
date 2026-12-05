@@ -52,6 +52,46 @@
 
   <div class="grid">
   <article class="panel rv">
+    <div class="head"><canvas class="pat" data-p="toad" width="64" height="64" title="Toad: flips back and forth"></canvas><h3>Paper Trail</h3></div>
+    <a class="thumb" href="photos/paper-trail.jpg" tabindex="-1"><img src="photos/paper-trail.jpg" width="1150" height="860" loading="lazy" decoding="async" alt="Paper Trail’s network map: one loan in the middle, linked to companies, two other loans and a warehouse pledged for two of them"></a>
+    <p class="line">Finds commercial loans that don’t add up. Two AI agents argue each case, and a person makes the call.</p>
+    <p>I led our team of four at HackUTD 2026, pulled everyone’s work together and ran the shared cloud database.</p>
+    <dl class="meta"><div><dt>Result</dt><dd>Honorable mention, Goldman Sachs challenge</dd></div><div><dt>When</dt><dd>Nov 2026</dd></div></dl>
+    <ul class="chips"><li>TypeScript</li><li>React</li><li>SpacetimeDB</li><li>NVIDIA Nemotron</li><li>Vitest</li></ul>
+    <details><summary>How it works</summary><p>The agents can only use evidence gathered by ordinary code. If one cites a record that doesn’t exist, the claim is hidden. Loans over $1 million need a second sign-off. A change reaches every user in about a second.</p></details>
+    <p class="links"><a class="tl" href="https://github.com/aydanGHusby/HackUTD_2026_The_Boblins">Code on GitHub</a></p>
+  </article>
+  <article class="panel rv" style="--d:1">
+    <div class="head"><canvas class="pat" data-p="pulsar" width="64" height="64" title="Pulsar: repeats every three steps"></canvas><h3>EPICS Super App</h3></div>
+    <a class="thumb fit" href="photos/teams.svg" tabindex="-1"><img src="photos/teams.svg" width="1500" height="1000" loading="lazy" decoding="async" alt="Thirty-six colored dots, one per student, each joined by a line to a place in one of six teams"></a>
+    <p class="line">Sorts more than 100 UT Dallas students into project teams each semester. It used to be a spreadsheet.</p>
+    <p>I’m on a team of six, improving the solver that builds the teams and helping redesign the database behind it.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>Aug 2026 to now</dd></div></dl>
+    <ul class="chips"><li>Nuxt 4</li><li>TypeScript</li><li>Prisma</li><li>Python</li><li>OR-Tools</li></ul>
+    <details><summary>How it works</summary><p>Students rank the projects they want. The solver weighs those choices against majors and team sizes, then builds every team at once. I’m also adding reports, so the program can show its 20-plus partner organizations what students accomplished.</p></details>
+    <p class="links"><a class="tl" href="https://epics.utdallas.edu">epics.utdallas.edu</a></p>
+  </article>
+  <article class="panel rv">
+    <div class="head"><canvas class="pat" data-p="blinker" width="64" height="64" title="Blinker: the smallest thing that keeps moving"></canvas><h3>UTD GeoGuesser</h3></div>
+    <a class="thumb" href="photos/geoguesser.webp" tabindex="-1"><img src="photos/geoguesser.webp" width="1200" height="649" loading="lazy" decoding="async" alt="A round of UTD GeoGuesser: a campus building photo on the left, and on the right the campus map with the guess and the real spot joined by a line, 329 feet apart, worth 3,913 points"></a>
+    <p class="line">A guessing game about the UT Dallas campus. The closer your guess, the more you score.</p>
+    <p>I built the backend: sign-in, saving scores, the leaderboard and the campus locations by difficulty. In summer 2026, 20 incoming freshmen used it to learn the campus.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Backend</dd></div><div><dt>When</dt><dd>Feb to May 2026</dd></div></dl>
+    <ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
+    <p class="links"><a class="tl" href="https://github.com/ezueb/utd-geoguesser">Write-up on GitHub</a></p>
+    <details><summary>How it works</summary><p>You see a photo from somewhere on campus and drop a pin on the map. The game works out how far off you were and turns it into points; five rounds make a game, and signed-in players land on the leaderboard.</p></details>
+  </article>
+  <article class="panel rv" style="--d:1">
+    <div class="head"><canvas class="pat" data-p="ship" width="64" height="64" title="Lightweight spaceship: flies across"></canvas><h3>Twinfit</h3></div>
+    <a class="thumb fit" href="photos/slices.svg" tabindex="-1"><img src="photos/slices.svg" width="1000" height="1250" loading="lazy" decoding="async" alt="A standing figure made of level slices, with the neck, chest, waist, hips and thigh slices lit up"></a>
+    <p class="line">Scan your body with your phone, get a 3D model of you, and see how clothes will fit your real shape, not a picture of them on someone else.</p>
+    <p>Built so far: the iPhone’s depth sensor makes a 3D scan, and my code cuts it into level slices and reads the distance around each one, the way a tape measure would. A fit check then compares any piece of clothing with clothes you already own that fit you well. Next: a map of where it will be tight or loose on your body, then real cloth draped on your 3D self.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>My own project</dd></div><div><dt>When</dt><dd>Oct 2026 to now</dd></div></dl>
+    <ul class="chips"><li>Python</li><li>iPhone LiDAR</li><li>3D body model</li><li>PyTorch</li></ul>
+    <p class="links"><a class="tl" href="https://github.com/ezueb/twinfit">Write-up on GitHub</a></p>
+    <details><summary>How it works</summary><p>Raw scans have problems: hair, loose clothes, arms touching the sides. So it fits a 3D model of a body to the scan and measures that instead. The fit check turns flat clothing measurements into “2.5 in tighter in the thigh than your favourite jeans.”</p></details>
+  </article>
+  <article class="panel rv">
     <div class="head"><canvas class="pat" data-p="beacon" width="64" height="64" title="Beacon: blinks every other step"></canvas><h3>NestEye.ai</h3></div>
     <p class="line">An iPhone and Android app for an AI startup that watches over poultry flocks.</p>
     <p>I designed the app in Figma, with flock status for each barn, piling alerts and weight trends. Then I built a working demo of the main screens in Expo and presented it to the founders.</p>
@@ -60,47 +100,7 @@
     <ul class="chips"><li>Figma</li><li>Expo</li><li>React Native</li></ul>
     <p class="links"><a class="tl" href="https://nesteye.ai">nesteye.ai</a></p>
   </article>
-
-  <article class="panel rv" style="--d:1">
-    <div class="head"><canvas class="pat" data-p="toad" width="64" height="64" title="Toad: flips back and forth"></canvas><h3>Paper Trail</h3></div>
-    <p class="line">Finds commercial loans that don’t add up. Two AI agents argue each case, and a person makes the call.</p>
-    <p>I led our team of four at HackUTD 2026, pulled everyone’s work together and ran the shared cloud database.</p>
-    <dl class="meta"><div><dt>Result</dt><dd>Honorable mention, Goldman Sachs challenge</dd></div><div><dt>When</dt><dd>Nov 2026</dd></div></dl>
-    <ul class="chips"><li>TypeScript</li><li>React</li><li>SpacetimeDB</li><li>NVIDIA Nemotron</li><li>Vitest</li></ul>
-    <details><summary>How it works</summary><img src="photos/paper-trail.jpg" width="1150" height="860" loading="lazy" alt="Paper Trail’s network map: one loan in the middle, linked to companies, two other loans and a warehouse pledged for two of them"><p>The agents can only use evidence gathered by ordinary code. If one cites a record that doesn’t exist, the claim is hidden. Loans over $1 million need a second sign-off. A change reaches every user in about a second.</p></details>
-    <p class="links"><a class="tl" href="https://github.com/aydanGHusby/HackUTD_2026_The_Boblins">Code on GitHub</a></p>
-  </article>
-
-  <article class="panel rv">
-    <div class="head"><canvas class="pat" data-p="pulsar" width="64" height="64" title="Pulsar: repeats every three steps"></canvas><h3>EPICS Super App</h3></div>
-    <p class="line">Sorts more than 100 UT Dallas students into project teams each semester. It used to be a spreadsheet.</p>
-    <p>I’m on a team of six, improving the solver that builds the teams and helping redesign the database behind it.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>Developer</dd></div><div><dt>When</dt><dd>Aug 2026 to now</dd></div></dl>
-    <ul class="chips"><li>Nuxt 4</li><li>TypeScript</li><li>Prisma</li><li>Python</li><li>OR-Tools</li></ul>
-    <details><summary>How it works</summary><img src="photos/teams.svg" width="1500" height="1000" loading="lazy" alt="Thirty-six colored dots, one per student, each joined by a line to a place in one of six teams"><p>Students rank the projects they want. The solver weighs those choices against majors and team sizes, then builds every team at once. I’m also adding reports, so the program can show its 20-plus partner organizations what students accomplished.</p></details>
-    <p class="links"><a class="tl" href="https://epics.utdallas.edu">epics.utdallas.edu</a></p>
-  </article>
-
-  <article class="panel rv" style="--d:1">
-    <div class="head"><canvas class="pat" data-p="blinker" width="64" height="64" title="Blinker: the smallest thing that keeps moving"></canvas><h3>UTD GeoGuesser</h3></div>
-    <p class="line">A guessing game about the UT Dallas campus. The closer your guess, the more you score.</p>
-    <p>I built the backend: sign-in, saving scores, the leaderboard and the campus locations by difficulty. In summer 2026, 20 incoming freshmen used it to learn the campus.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>Backend</dd></div><div><dt>When</dt><dd>Feb to May 2026</dd></div></dl>
-    <ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
-    <p class="links"><a class="tl" href="https://github.com/ezueb/utd-geoguesser">Write-up on GitHub</a></p>
-    <details><summary>How it works</summary><img src="photos/geoguesser.webp" width="1200" height="649" loading="lazy" alt="A round of UTD GeoGuesser: a campus building photo on the left, and on the right the campus map with the guess and the real spot joined by a line, 329 feet apart, worth 3,913 points"><p>You see a photo from somewhere on campus and drop a pin on the map. The game works out how far off you were and turns it into points; five rounds make a game, and signed-in players land on the leaderboard.</p></details>
-  </article>
-
-  <article class="panel rv">
-    <div class="head"><canvas class="pat" data-p="ship" width="64" height="64" title="Lightweight spaceship: flies across"></canvas><h3>Twinfit</h3></div>
-    <p class="line">Scan your body with your phone, get a 3D model of you, and see how clothes will fit your real shape, not a picture of them on someone else.</p>
-    <p>Built so far: the iPhone’s depth sensor makes a 3D scan, and my code cuts it into level slices and reads the distance around each one, the way a tape measure would. A fit check then compares any piece of clothing with clothes you already own that fit you well. Next: a map of where it will be tight or loose on your body, then real cloth draped on your 3D self.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>My own project</dd></div><div><dt>When</dt><dd>Oct 2026 to now</dd></div></dl>
-    <ul class="chips"><li>Python</li><li>iPhone LiDAR</li><li>3D body model</li><li>PyTorch</li></ul>
-    <p class="links"><a class="tl" href="https://github.com/ezueb/twinfit">Write-up on GitHub</a></p>
-    <details><summary>How it works</summary><img class="tall" src="photos/slices.svg" width="1000" height="1250" loading="lazy" alt="A standing figure made of level slices, with the neck, chest, waist, hips and thigh slices lit up"><p>Raw scans have problems: hair, loose clothes, arms touching the sides. So it fits a 3D model of a body to the scan and measures that instead. The fit check turns flat clothing measurements into “2.5 in tighter in the thigh than your favourite jeans.”</p></details>
-  </article>
-  </div>
+</div>
 </section>
 
 <section class="w band" id="background" aria-labelledby="h-background">

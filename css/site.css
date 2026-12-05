@@ -73,6 +73,10 @@ h3 { font-size: clamp(1.5rem, 1.25rem + .9vw, 2rem); font-weight: 380; line-heig
 .grid { display: grid; gap: 20px; margin-top: 20px; } @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
 .grid .panel:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .grid .panel { display: flex; flex-direction: column; } .grid .links { margin-top: auto; padding-top: 8px; }
+.thumb { display: block; margin: 2px 0 18px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); background: var(--ground); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left center; transition: transform .8s var(--ease); }
+.thumb.fit img { object-fit: contain; object-position: center; padding: 14px; }
+.thumb:hover img { transform: scale(1.03); }
 /* When a "How it works" is open, don't stretch the card next to it into an empty box. */
 .grid:has(details[open]) .panel { align-self: start; }
 
@@ -115,4 +119,4 @@ details img { width: 100%; margin: 8px 0 14px; border-radius: 6px; border: 1px s
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } .cv .now::before { animation: none; } * { transition-duration: 0s !important; } }
-@media print { #life, .bar, .skip, .gen, .shot, details, .pat, #copy { display: none !important; } html { background: #fff; color: #000; } .panel { background: none; border: 0; padding: 0; margin-top: 18px; break-inside: avoid; } .panel p, .cv span, .cv i, .chips li, .meta dt, .tools dt, .fine { color: #000; } .chips li { background: none; border: 0; padding: 0 8px 0 0; } .top { min-height: 0; } .js .rv { opacity: 1; transform: none; } h1 { font-size: 44pt; } .btn { border: 0; padding: 0; background: none; color: #000; min-height: 0; } }
+@media print { #life, .bar, .skip, .gen, .shot, .thumb, details, .pat, #copy { display: none !important; } html { background: #fff; color: #000; } .panel { background: none; border: 0; padding: 0; margin-top: 18px; break-inside: avoid; } .panel p, .cv span, .cv i, .chips li, .meta dt, .tools dt, .fine { color: #000; } .chips li { background: none; border: 0; padding: 0 8px 0 0; } .top { min-height: 0; } .js .rv { opacity: 1; transform: none; } h1 { font-size: 44pt; } .btn { border: 0; padding: 0; background: none; color: #000; min-height: 0; } }
