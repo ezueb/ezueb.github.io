@@ -85,10 +85,11 @@
   <article class="panel rv" style="--d:1">
     <div class="head"><canvas class="pat" data-p="blinker" width="64" height="64" title="Blinker: the smallest thing that keeps moving"></canvas><h3>UTD GeoGuesser</h3></div>
     <p class="line">A guessing game about the UT Dallas campus. The closer your guess, the more you score.</p>
-    <p>I built the backend and the game logic: sign-in, scoring by distance and a leaderboard. In summer 2026, 20 incoming freshmen used it to learn the campus.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>Backend and game logic</dd></div><div><dt>When</dt><dd>Feb to May 2026</dd></div></dl>
+    <p>I built the backend: sign-in, saving scores, the leaderboard and the campus locations by difficulty. In summer 2026, 20 incoming freshmen used it to learn the campus.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Backend</dd></div><div><dt>When</dt><dd>Feb to May 2026</dd></div></dl>
     <ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
     <p class="links"><a class="tl" href="https://github.com/ezueb/utd-geoguesser">Write-up on GitHub</a></p>
+    <details><summary>How it works</summary><img src="photos/geoguesser.webp" width="1200" height="649" loading="lazy" alt="A round of UTD GeoGuesser: a campus building photo on the left, and on the right the campus map with the guess and the real spot joined by a line, 329 feet apart, worth 3,913 points"><p>You see a photo from somewhere on campus and drop a pin on the map. The game works out how far off you were and turns it into points; five rounds make a game, and signed-in players land on the leaderboard.</p></details>
   </article>
 
   <article class="panel rv">
