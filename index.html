@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>D’Adrean Calderon</title>
 <meta name="description" content="D’Adrean Calderon is a software engineer at Esvo Technologies and studies computer science at UT Dallas.">
 <meta name="theme-color" content="#0a0f1a">
@@ -93,13 +92,13 @@
   </article>
 
   <article class="panel rv">
-    <div class="head"><canvas class="pat" data-p="ship" width="64" height="64" title="Lightweight spaceship: flies across"></canvas><h3>Body scan</h3></div>
-    <p class="line">Takes your measurements from an iPhone scan, so you don’t need a tape measure.</p>
-    <p>The phone’s depth sensor makes a 3D scan. My code cuts it into level slices and reads the distance around each one, the way a tape would.</p>
-    <dl class="meta"><div><dt>Role</dt><dd>My own project</dd></div><div><dt>When</dt><dd>Oct 2026</dd></div></dl>
-    <ul class="chips"><li>Python</li><li>iPhone LiDAR</li><li>SMPL-X</li></ul>
-    <p class="links"><a class="tl" href="https://github.com/ezueb/body-scan">Write-up on GitHub</a></p>
-    <details><summary>How it works</summary><img class="tall" src="photos/slices.svg" width="1000" height="1250" loading="lazy" alt="A standing figure made of level slices, with the neck, chest, waist, hips and thigh slices lit up"><p>Raw scans have problems: hair, loose clothes, arms touching the sides. So it can also fit a model of a body to the scan and measure that instead.</p></details>
+    <div class="head"><canvas class="pat" data-p="ship" width="64" height="64" title="Lightweight spaceship: flies across"></canvas><h3>Twinfit</h3></div>
+    <p class="line">Scan your body with your phone, get a 3D model of you, and see how clothes will fit your real shape, not a picture of them on someone else.</p>
+    <p>Built so far: the iPhone’s depth sensor makes a 3D scan, and my code cuts it into level slices and reads the distance around each one, the way a tape measure would. A fit check then compares any piece of clothing with clothes you already own that fit you well. Next: a map of where it will be tight or loose on your body, then real cloth draped on your 3D self.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>My own project</dd></div><div><dt>When</dt><dd>Oct 2026 to now</dd></div></dl>
+    <ul class="chips"><li>Python</li><li>iPhone LiDAR</li><li>3D body model</li><li>PyTorch</li></ul>
+    <p class="links"><a class="tl" href="https://github.com/ezueb/twinfit">Write-up on GitHub</a></p>
+    <details><summary>How it works</summary><img class="tall" src="photos/slices.svg" width="1000" height="1250" loading="lazy" alt="A standing figure made of level slices, with the neck, chest, waist, hips and thigh slices lit up"><p>Raw scans have problems: hair, loose clothes, arms touching the sides. So it fits a 3D model of a body to the scan and measures that instead. The fit check turns flat clothing measurements into “2.5 in tighter in the thigh than your favourite jeans.”</p></details>
   </article>
   </div>
 </section>
