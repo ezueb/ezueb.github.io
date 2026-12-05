@@ -54,9 +54,11 @@ h1, h2, h3, .mail, .role { font-family: var(--display); font-variation-settings:
 .top { display: flex; flex-direction: column; min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); padding-bottom: 24px; }
 .hello { display: grid; gap: 32px 64px; margin-block: auto; padding-block: 40px; }
 h1 { font-size: clamp(3.4rem, 17.5vw, 10rem); font-weight: 340; line-height: .95; letter-spacing: -.045em; margin-left: -.05em; } h1 span { display: block; }
-.role { max-width: 17em; font-size: clamp(1.375rem, 1.1rem + 1vw, 2.125rem); font-weight: 360; line-height: 1.2; letter-spacing: -.02em; }
+.role + .acts { margin-top: 32px; }
+.role { font-size: clamp(1.375rem, 1.1rem + .8vw, 1.875rem); font-weight: 360; line-height: 1.2; letter-spacing: -.02em; }
+.role span { display: block; }
 .bio { max-width: 27em; margin-top: 18px; font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.55; color: var(--soft); }
-@media (min-width: 960px) { .hello { grid-template-columns: 1fr minmax(0, 28rem); align-items: end; } h1 { font-size: clamp(5rem, min(11vw, 19vh), 10rem); } }
+@media (min-width: 960px) { .hello { grid-template-columns: 1fr minmax(0, 31rem); align-items: end; } .role span { white-space: nowrap; } h1 { font-size: clamp(5rem, min(11vw, 19vh), 10rem); } }
 .gen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; color: var(--soft); font-size: .875rem; }
 .gen b { font-weight: 500; color: var(--cell); font-variant-numeric: tabular-nums; }
 .gen a { color: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: .25em; } .gen a:hover { color: var(--cell); text-decoration-color: currentColor; }
@@ -158,8 +160,9 @@ details img { width: 100%; margin: 8px 0 14px; border-radius: var(--r); backgrou
 
 /* Contact */
 .end { margin-top: clamp(110px, 13vw, 200px); padding-bottom: 28px; }
-.end h2 { margin-bottom: 0; }
-.mail { display: inline-block; margin: 20px 0 0 -.04em; padding-block: 6px; font-size: clamp(1.75rem, 8.2vw, 6rem); font-weight: 340; line-height: 1.1; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: .12em; transition: color .2s, text-decoration-color .2s; }
+.end h2 { max-width: 15em; margin-bottom: 0; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 5rem); line-height: 1.04; letter-spacing: -.04em; }
+.end .sub { max-width: 30em; margin-top: 24px; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3125rem); line-height: 1.55; color: var(--soft); }
+.mail { display: inline-block; margin: 28px 0 0 -.02em; padding-block: 6px; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.75rem); font-weight: 340; line-height: 1.1; letter-spacing: -.035em; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: .12em; transition: color .2s, text-decoration-color .2s; }
 .mail:hover { color: var(--cell); text-decoration-color: currentColor; }
 .fine a { color: inherit; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: .25em; } .fine a:hover { color: var(--cell); }
 .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: clamp(80px, 10vw, 140px); color: var(--soft); font-size: .875rem; }
