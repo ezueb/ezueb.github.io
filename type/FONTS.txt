@@ -1,0 +1,2 @@
+Fraunces (headings) by Undercase Type, and Geist (text) by Vercel. Both are free under the SIL Open Font License 1.1 (OFL-fraunces.txt, OFL-geist.txt).
+Epilogue is used only by resume-source.html (OFL-epilogue.txt).
