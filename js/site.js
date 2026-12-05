@@ -40,7 +40,7 @@ try { (() => {
       for (let i = 0; i < W; i++) { const l = (i - 1 + W) % W, r = (i + 1) % W;
         const n = a[u + l] + a[u + i] + a[u + r] + a[m + l] + a[m + r] + a[d + l] + a[d + i] + a[d + r], k = m + i;
         b[k] = n === 3 || (n === 2 && a[k]) ? 1 : 0; pop += b[k]; } }
-    [a, b] = [b, a]; gen++; genOut.textContent = gen.toLocaleString('en-US');
+    [a, b] = [b, a]; gen++; if (genOut) genOut.textContent = gen.toLocaleString('en-US');
     still = Math.abs(pop - lastPop) < 3 ? still + 1 : 0; lastPop = pop;
     if (still > 40 || pop < W * H * .025) { for (let n = 0; n < 8; n++) glider(Math.random() * W | 0, Math.random() * H | 0); still = 0; }
   }
@@ -59,9 +59,11 @@ try { (() => {
   }
   function run() { cancelAnimationFrame(raf); if (!document.hidden && !calm.matches) { last = performance.now(); raf = requestAnimationFrame(tick); } else draw(); }
   document.addEventListener('visibilitychange', run); onCalm(run);
-  // Click an empty spot in the top or bottom of the page to drop a glider there.
-  for (const el of [document.getElementById('top'), document.getElementById('contact')]) el.addEventListener('click', e => {
-    if (e.target.closest('a, button, h1, h2, p') || String(getSelection())) return;
+  // Click any empty spot on the page (anywhere the grid shows through) to drop a glider there.
+  // Clicks on words, links, buttons, cards and pictures are left alone.
+  document.addEventListener('click', e => {
+    if (e.button !== 0 || String(getSelection())) return;
+    if (e.target.closest('a, button, summary, input, textarea, select, label, nav, h1, h2, h3, p, li, dt, dd, time, img, .panel, .card, .thumb, .shot')) return;
     glider(e.clientX / Z | 0, e.clientY / Z | 0); for (let k = 0; k < W * H; k++) if (a[k]) age[k] = Math.max(age[k], .6); draw();
   });
   fit(); run();
@@ -118,3 +120,26 @@ if (navigator.clipboard && copy) {
     ct = setTimeout(() => { copy.textContent = 'Copy email'; said.textContent = ''; }, 2000);
   });
 }
+
+// --- Background timeline: the line fills as you scroll, and each stop lights up when the light reaches it ---
+try {
+  const tl = document.querySelector('.timeline');
+  if (tl) {
+    const items = [...tl.querySelectorAll('.cv li')], track = tl.querySelector('.track');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      items.forEach(li => io.observe(li));
+    }
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const r = track.getBoundingClientRect(), reach = innerHeight * .6; // the light sits a little below the middle of the screen
+      const p = Math.max(0, Math.min(1, (reach - r.top) / r.height));
+      tl.style.setProperty('--p', p.toFixed(4));
+      const edge = r.top + p * r.height;
+      items.forEach(li => li.classList.toggle('lit', li.querySelector('.node').getBoundingClientRect().top <= edge));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); paint();
+  }
+} catch (e) { console.warn('Timeline is off:', e); }
