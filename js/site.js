@@ -125,7 +125,7 @@ if (navigator.clipboard && copy) {
 try {
   const tl = document.querySelector('.timeline');
   if (tl) {
-    const items = [...tl.querySelectorAll('.cv li')], track = tl.querySelector('.track');
+    const items = [...tl.querySelectorAll('.cv > li')], track = tl.querySelector('.track');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       items.forEach(li => io.observe(li));

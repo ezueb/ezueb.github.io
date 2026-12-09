@@ -47,8 +47,9 @@ h1, h2, h3, .mail, .role { font-family: var(--display); font-variation-settings:
 .bar nav a:not(.btn):hover, .bar nav [aria-current] { color: var(--text); }
 .bar nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--cell); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
 .bar nav [aria-current]::after { transform: scaleX(1); }
-@media (max-width: 560px) { :root { --bar: 58px; } .me, .bar nav { font-size: .9375rem; } .bar nav { gap: 14px; } .bar nav .btn { display: none; } }
-@media (max-width: 420px) { .me, .bar nav { font-size: .875rem; } .bar nav { gap: 12px; } }
+/* Phones: first name only, drop Contact (it's at the bottom and in the hero), keep the Resume button. */
+@media (max-width: 560px) { :root { --bar: 58px; } .me .last, .bar nav .far { display: none; } .me, .bar nav { font-size: .9375rem; } .bar nav { gap: 16px; } .bar nav .btn { min-height: 36px; padding: 0 14px; } }
+@media (max-width: 360px) { .me, .bar nav { font-size: .875rem; } .bar nav { gap: 12px; } .bar nav .btn { padding: 0 12px; } }
 
 /* Hero */
 .top { display: flex; flex-direction: column; min-height: calc(100vh - var(--bar)); min-height: calc(100svh - var(--bar)); padding-bottom: 24px; }
@@ -120,7 +121,7 @@ details img { width: 100%; margin: 8px 0 14px; border-radius: var(--r); backgrou
 .track { position: absolute; top: 8px; bottom: 8px; left: calc(var(--rail) - 2px); width: 4px; border-radius: 4px; background: var(--chip); } /* taste-skill-ignore: the timeline's spine is the point */
 .fill { position: absolute; inset: 0 0 auto 0; height: calc(var(--p, 1) * 100%); border-radius: inherit; background: var(--cell); }
 .cv { list-style: none; display: grid; gap: 28px; }
-.cv li { position: relative; display: grid; grid-template-columns: calc(var(--rail) * 2) 1fr; gap: 8px 0; }
+.cv > li { position: relative; display: grid; grid-template-columns: calc(var(--rail) * 2) 1fr; gap: 8px 0; }
 .cv time { grid-column: 2; font-size: .9375rem; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
 .cv .now time { color: var(--cell); }
 .cv .card { grid-column: 2; background: var(--panel); border-radius: var(--r); padding: 22px 24px 24px; transition: background-color .25s, transform .4s var(--ease); }
@@ -129,34 +130,59 @@ details img { width: 100%; margin: 8px 0 14px; border-radius: var(--r); backgrou
 .cv b { display: block; font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 1.625rem; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
 .cv .card > span { display: block; margin-top: 6px; font-weight: 500; }
 .cv p { margin-top: 10px; max-width: 54ch; line-height: 1.55; color: #d6dce8; }
+.cv .pts { margin-top: 12px; padding-left: 0; list-style: none; max-width: 60ch; }
+.cv .pts li { position: relative; padding-left: 18px; line-height: 1.55; color: #d6dce8; } .cv .pts li + li { margin-top: 8px; }
+.cv .pts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: var(--cell); opacity: .7; }
+.cv .cw { font-size: .9375rem; color: var(--soft); } .cv .cw strong { font-weight: 500; color: var(--text); }
+.get { margin-top: clamp(32px, 4vw, 48px); }
+@media (min-width: 960px) { .get { text-align: center; } }
 /* The stop on the line: a Game of Life cell. Dark until the light reaches it; current roles glow blue. */
 .node { position: absolute; left: calc(var(--rail) - 11px); top: 2px; width: 22px; height: 22px; border-radius: 4px; background: var(--ground); border: 4px solid var(--chip); transition: background-color .4s, border-color .4s, transform .5s var(--ease); } /* taste-skill-ignore: the stop marker on the timeline */
-.cv li.lit .node { border-color: var(--cell); }
-.cv li.now .node { background: var(--cell); border-color: var(--cell); }
-.cv li.lit .node { transform: scale(1.12); }
+.cv > li.lit .node { border-color: var(--cell); }
+.cv > li.now .node { background: var(--cell); border-color: var(--cell); }
+.cv > li.lit .node { transform: scale(1.12); }
 .cv .now .card { background: var(--panel-hi); }
 
 @media (min-width: 960px) {
   .timeline { --rail: 50%; }
   .track { left: calc(50% - 2px); }
   .cv { gap: 40px; }
-  .cv li { grid-template-columns: 1fr 96px 1fr; align-items: start; }
+  .cv > li { grid-template-columns: 1fr 96px 1fr; align-items: start; }
   .node { left: calc(50% - 11px); top: 22px; }
-  .cv li > time, .cv li > .card { grid-row: 1; }
-  .cv li:nth-child(odd) > .card { grid-column: 1; }
-  .cv li:nth-child(odd) > time { grid-column: 3; padding-top: 20px; }
-  .cv li:nth-child(even) > .card { grid-column: 3; }
-  .cv li:nth-child(even) > time { grid-column: 1; text-align: right; padding-top: 20px; }
+  .cv > li > time, .cv > li > .card { grid-row: 1; }
+  .cv > li:nth-child(odd) > .card { grid-column: 1; }
+  .cv > li:nth-child(odd) > time { grid-column: 3; padding-top: 20px; }
+  .cv > li:nth-child(even) > .card { grid-column: 3; }
+  .cv > li:nth-child(even) > time { grid-column: 1; text-align: right; padding-top: 20px; }
   .cv time { font-size: 1.0625rem; }
 }
 
 /* Skills sit under the timeline, in four columns on wide screens. */
 .tools { margin-top: clamp(48px, 6vw, 80px); }
 .tools h3 { font-size: 1.75rem; } .tools dl > div { margin-top: 20px; } .tools dt { font-size: .9375rem; color: var(--soft); } .tools .chips { margin-top: 8px; }
-@media (min-width: 960px) { .tools dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; } }
+@media (min-width: 640px) { .tools dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 32px; } }
 
 /* Entrances for the timeline: on wide screens each entry slides in from its side of the line (uses the page's usual .rv reveal). */
-@media (min-width: 960px) { .js .cv li.rv:nth-child(odd) { transform: translateX(-32px); } .js .cv li.rv:nth-child(even) { transform: translateX(32px); } .js .cv li.rv.in { transform: none; } }
+@media (min-width: 960px) { .js .cv > li.rv:nth-child(odd) { transform: translateX(-32px); } .js .cv > li.rv:nth-child(even) { transform: translateX(32px); } .js .cv > li.rv.in { transform: none; } }
+
+/* Phones: tighter gutters and padding so text gets the width, a slimmer timeline rail, shorter gaps. */
+@media (max-width: 600px) {
+  :root { --side: 16px; }
+  .panel { padding: 20px 18px 22px; }
+  .band { padding-top: 88px; }
+  .hello { padding-block: 24px; }
+  .timeline { --rail: 11px; }
+  .cv { gap: 22px; }
+  .cv > li { grid-template-columns: 30px 1fr; }
+  .node { width: 18px; height: 18px; left: calc(var(--rail) - 9px); border-width: 3px; }
+  .cv .card { padding: 18px 18px 20px; }
+  .cv b { font-size: 1.4375rem; }
+  .cv .pts li, .cv p { font-size: 1rem; }
+  .proj { gap: 18px; }
+  .thumb { aspect-ratio: 16 / 11; }
+  .fine a { display: inline-flex; align-items: center; min-height: 44px; }
+  .end .sub, .end h2 { text-shadow: 0 0 18px var(--ground), 0 0 4px var(--ground); }
+}
 
 /* Contact */
 .end { margin-top: clamp(110px, 13vw, 200px); padding-bottom: 28px; }
@@ -172,5 +198,5 @@ details img { width: 100%; margin: 8px 0 14px; border-radius: var(--r); backgrou
 .js .rv.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (prefers-reduced-motion: reduce) { .js .rv, .js .cv li.rv { opacity: 1; transform: none; transition: none; } * { transition-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { .js .rv, .js .cv > li.rv { opacity: 1; transform: none; transition: none; } * { transition-duration: 0s !important; } }
 @media print { #life, .bar, .skip, .gen, .track, .node, .shot, .thumb, details, .pat, #copy { display: none !important; } html, body { background: #fff; color: #000; } .panel { background: none; padding: 0; margin-top: 18px; break-inside: avoid; } .panel p, .cv span, .cv time, .cv p, .chips li, .meta dt, .tools dt, .fine { color: #000 !important; } .chips li { background: none; padding: 0 8px 0 0; } .top { min-height: 0; } .js .rv { opacity: 1; transform: none; } h1 { font-size: 44pt; } .btn { padding: 0; background: none; color: #000; min-height: 0; } }
